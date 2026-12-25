@@ -1,21 +1,24 @@
 ## Jira Reference
-**Jira ID:** KAN-___
+
+**Jira ID:** KAN-XXX
+
+**Jira Ticket:** [Add Jira ticket URL]
 
 ## Description
-Describe the changes implemented.
+Briefly explain what this PR does.
 
-## Changes Made
-- 
+## Change Type
+- [ ] Feature
+- [ ] Enhancement
+- [ ] Bugfix
+- [ ] Refactoring
 
 ## Testing
-- [ ] Unit tests passed
-- [ ] API testing completed
-- [ ] UI testing completed
+- [ ] Unit tests completed
+- [ ] API tested
+- [ ] No existing functionality broken
 
-## Documentation
-- [ ] Relevant documentation updated
-
-## Developer Checklist
-- [ ] Jira item updated
+## Checklist
 - [ ] Code follows project conventions
-- [ ] Ready for code review
+- [ ] No unnecessary files included
+- [ ] Jira ticket is updated
