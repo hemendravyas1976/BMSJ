@@ -1,6 +1,6 @@
 ## Jira Reference
 
-**Jira ID:** KAN-XXX
+**Jira ID:** BMS-XXX
 
 **Jira Ticket:** [Add Jira ticket URL]
 
