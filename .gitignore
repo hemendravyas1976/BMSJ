@@ -1,0 +1,18 @@
+# Frontend dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+
+# Java build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Environment variables
+.env
+.env.local

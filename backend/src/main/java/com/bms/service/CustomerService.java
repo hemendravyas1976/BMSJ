@@ -34,7 +34,9 @@ public class CustomerService {
 		String email = normalEmail(r.email());
 		if (repository.existsByEmailIgnoreCase(email))
 			throw new DuplicateResourceException("A customer with this email already exists");
-		return toResponse(repository.save(new Customer(r.name().trim(), email, normalPhone(r.phone()))));
+
+		return toResponse(
+				repository.save(new Customer(r.name().trim(), email, normalPhone(r.phone()), r.organisationSize())));
 	}
 
 	@Transactional
@@ -43,7 +45,9 @@ public class CustomerService {
 		String email = normalEmail(r.email());
 		if (repository.existsByEmailIgnoreCaseAndIdNot(email, id))
 			throw new DuplicateResourceException("A customer with this email already exists");
-		c.update(r.name().trim(), email, normalPhone(r.phone()), r.active() == null || r.active());
+
+		c.update(r.name().trim(), email, normalPhone(r.phone()), r.organisationSize(),
+				r.active() == null || r.active());
 		return toResponse(repository.save(c));
 	}
 
@@ -66,7 +70,9 @@ public class CustomerService {
 	}
 
 	private CustomerResponse toResponse(Customer c) {
-		return new CustomerResponse(c.getId(), c.getName(), c.getEmail(), c.getPhone(), c.isActive(), c.getCreatedAt(),
-				c.getUpdatedAt());
+	    return new CustomerResponse(
+	            c.getId(), c.getName(), c.getEmail(), c.getPhone(),
+	            c.getOrganisationSize(), c.isActive(),
+	            c.getCreatedAt(), c.getUpdatedAt());
 	}
 }
